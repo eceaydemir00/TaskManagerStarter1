@@ -1,5 +1,6 @@
 package edu.yeditepe.acm431.taskmanager.viewmodel
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import edu.yeditepe.acm431.taskmanager.data.TaskRepository
@@ -29,22 +30,25 @@ class TaskViewModel : ViewModel() {
             // For each emitted list, update _uiState.tasks and set isLoading = false.
             // The UI should receive every subsequent repository update.
             _uiState.update { current -> current.copy(isLoading = false) }
+            var task by remember {mutableListOf(task(4,acm4,ders,false))}
         }
     }
 
     /**
      * Q3 – Add a task through the repository.
+     *
      */
-    fun addTask(title: String) {
+    fun addTask(title: Int) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
+        var task = { mutableStateOf(addTask(1)) }
     }
-
     /**
      * Q3 – Update a task's completion status through the repository.
      */
     fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-4: Launch a coroutine in viewModelScope.
         // Call repository.updateTaskCompletion(taskId, isCompleted).
+        var task = { mutableStateOf(updateTaskCompletion(2,true))}
     }
 }
